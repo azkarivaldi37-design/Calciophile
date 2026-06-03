@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calciophile - Football Jersey Store</title>
+    <!-- Tailwind CSS untuk Desain Modern & Responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-black border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-black tracking-wider text-emerald-500">CALCIOPHILE</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#katalog" class="hover:text-emerald-400 transition">Katalog</a>
+                    <a href="#admin-panel" class="hover:text-emerald-400 transition">Admin Panel</a>
+                    <div class="relative cursor-pointer" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart text-xl text-emerald-500"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="bg-gradient-to-r from-gray-950 to-gray-900 py-20 text-center border-b border-gray-800">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">The Ultimate <span class="text-emerald-500">Football Jersey</span> Hub</h1>
+        <p class="text-gray-400 max-w-md mx-auto text-lg">Kelola dan temukan jersey sepakbola terbaikmu hanya di Calciophile.</p>
+    </header>
+
+    <!-- UTAMA: KATALOG & KERANJANG -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row gap-8">
+        
+        <!-- KOLOM PRODUK (KATALOG) -->
+        <section id="katalog" class="w-full lg:w-3/4">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i class="fas fa-tshirt text-emerald-500"></i> Koleksi Jersey
+            </h2>
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Produk akan di-render otomatis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- KOLOM KERANJANG (SIMULASI PEMBELIAN) -->
+        <section id="cart-sidebar" class="w-full lg:w-1/4 bg-gray-950 p-6 rounded-xl border border-gray-800 h-fit sticky top-24">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-emerald-500">
+                <i class="fas fa-shopping-bag"></i> Keranjang Belanja
+            </h2>
+            <div id="cart-items" class="space-y-4 max-h-60 overflow-y-auto mb-4 text-sm">
+                <p class="text-gray-500 italic text-center py-4">Keranjang masih kosong.</p>
+            </div>
+            <div class="border-t border-gray-800 pt-4">
+                <div class="flex justify-between font-bold text-lg mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total" class="text-emerald-400">Rp 0</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200">
+                    Checkout (Simulasi)
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ADMIN PANEL SECTION (UNTUK MANAJEMEN STOK) -->
+    <section id="admin-panel" class="bg-gray-950 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold mb-2 flex items-center gap-2">
+                <i class="fas fa-user-shield text-emerald-500"></i> Admin Panel (Manajemen Produk)
+            </h2>
+            <p class="text-gray-400 text-sm mb-6">Gunakan form ini untuk menambah produk baru atau memperbarui stok ke dalam sistem toko baju Calciophile Anda.</p>
+            
+            <form id="add-product-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-end bg-gray-900 p-6 rounded-xl border border-gray-800">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Nama Jersey</label>
+                    <input type="text" id="admin-name" required placeholder="Contoh: Real Madrid Home 24/25" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Harga (Rupiah)</label>
+                    <input type="number" id="admin-price" required placeholder="150000" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Stok</label>
+                    <input type="number" id="admin-stock" required placeholder="10" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">URL Gambar Mockup</label>
+                    <input type="text" id="admin-image" placeholder="Kosongkan jika pakai default" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                        <i class="fas fa-plus mr-1"></i> Tambah / Update
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-6 text-center text-gray-600 text-sm border-t border-gray-900">
+        <p>&copy; 2026 Calciophile Jersey. All Rights Reserved.</p>
+    </footer>
+
+    <!-- INTERAKSI JAVASCRIPT -->
+    <script>
+        // Data Dummy Awal Produk Jersey
+        let products = [
+            { id: 1, name: "Manchester United Home 24/25", price: 185000, stock: 12, sizes: ["S", "M", "L", "XL"], image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&auto=format&fit=crop&q=60" },
+            { id: 2, name: "AC Milan Home Retro 96/97", price: 210000, stock: 5, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=500&auto=format&fit=crop&q=60" },
+            { id: 3, name: "Japan Special Edition 2024", price: 195000, stock: 0, sizes: ["S", "M", "XL"], image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=500&auto=format&fit=crop&q=60" }
+        ];
+
+        let cart = [];
+
+        // Fungsi me-render katalog produk ke halaman HTML
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            products.forEach(product => {
+                const isOutOfStock = product.stock === 0;
+                
+                // Membuat opsi ukuran (dropdown)
+                let sizeOptions = product.sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+
+                grid.innerHTML += `
+                    <div class="bg-gray-950 rounded-xl overflow-hidden border border-gray-800 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between">
+                        <div class="relative bg-gray-900 h-48 flex items-center justify-center overflow-hidden">
+                            <img src="${product.image || 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=500'}" alt="${product.name}" class="w-full h-full object-cover">
+                            ${isOutOfStock ? '<div class="absolute inset-0 bg-black/70 flex items-center justify-center font-bold text-red-500 uppercase tracking-widest">Habis</div>' : ''}
+                        </div>
+                        
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-white mb-1 line-clamp-1">${product.name}</h3>
+                                <p class="text-emerald-400 font-semibold mb-3">Rp ${product.price.toLocaleString('id-ID')}</p>
+                                
+                                <div class="flex items-center justify-between text-xs text-gray-400 mb-4 bg-gray-900 p-2 rounded-lg">
+                                    <span>Stok: <strong class="${isOutOfStock ? 'text-red-500' : 'text-gray-200'}">${product.stock} pcs</strong></span>
+                                    <div class="flex items-center gap-1">
+                                        <label>Size:</label>
+                                        <select id="size-select-${product.id}" class="bg-gray-800 text-white rounded px-1 py-0.5 border border-gray-700 ${isOutOfStock ? 'opacity-50' : ''}" ${isOutOfStock ? 'disabled' : ''}>
+                                            ${sizeOptions}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="addToCart(${product.id})" 
+                                class="w-full py-2 px-4 rounded-lg font-bold flex items-center justify-center gap-2 transition duration-200 
+                                ${isOutOfStock ? 'bg-gray-800 text-gray-500 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}"
+                                ${isOutOfStock ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Fungsi Menambah ke Keranjang Belanja
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const sizeSelect = document.getElementById(`size-select-${productId}`);
+            const selectedSize = sizeSelect.value;
+
+            if (product && product.stock > 0) {
+                // Kurangi stok lokal di web app
+                product.stock -= 1;
+                
+                // Cari apakah item dengan ukuran yang sama sudah ada di keranjang
+                const existingItem = cart.find(item => item.id === productId && item.size === selectedSize);
+                
+                if (existingItem) {
+                    existingItem.qty += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        size: selectedSize,
+                        qty: 1
+                    });
+                }
+                
+                updateCart();
+                renderProducts();
+            }
+        }
+
+        // Fungsi memperbarui Tampilan Keranjang
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-gray-500 italic text-center py-4">Keranjang masih kosong.</p>';
+                cartCount.innerText = '0';
+                cartTotal.innerText = 'Rp 0';
+                return;
+            }
+
+            let total = 0;
+            let totalItems = 0;
+            cartItemsContainer.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                totalItems += item.qty;
+
+                cartItemsContainer.innerHTML += `
+                    <div class="flex justify-between items-start border-b border-gray-800 pb-2">
+                        <div>
+                            <p class="font-semibold text-gray-200 line-clamp-1">${item.name}</p>
+                            <p class="text-xs text-gray-400">Ukuran: <span class="text-emerald-400 font-bold">${item.size}</span> | Qty: ${item.qty}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-emerald-400 font-medium">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</p>
+                            <button onclick="removeFromCart(${index})" class="text-xs text-red-500 hover:underline">Batal</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartCount.innerText = totalItems;
+            cartTotal.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        // Fungsi membatalkan belanjaan / hapus dari keranjang
+        function removeFromCart(index) {
+            const item = cart[index];
+            const originalProduct = products.find(p => p.id === item.id);
+            
+            if (originalProduct) {
+                originalProduct.stock += 1; // Kembalikan stoknya
+            }
+
+            if (item.qty > 1) {
+                item.qty -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+            renderProducts();
+        }
+
+        // Fungsi Simulasi Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Keranjang Anda masih kosong!");
+                return;
+            }
+            alert("Terima kasih sudah memesan di Calciophile! Pesanan Anda berhasil disimulasikan.");
+            cart = [];
+            updateCart();
+        }
+
+        // Fungsi Admin Panel: Menambahkan/Mengedit Produk Baru
+        document.getElementById('add-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('admin-name').value;
+            const price = parseInt(document.getElementById('admin-price').value);
+            const stock = parseInt(document.getElementById('admin-stock').value);
+            const image = document.getElementById('admin-image').value;
+
+            // Cek apakah produk dengan nama yang sama sudah ada untuk di-update stoknya
+            const existingProduct = products.find(p => p.name.toLowerCase() === name.toLowerCase());
+
+            if (existingProduct) {
+                existingProduct.stock = stock;
+                existingProduct.price = price;
+                if(image) existingProduct.image = image;
+                alert(`Produk "${name}" berhasil diperbarui!`);
+            } else {
+                // Tambahkan produk baru
+                const newProduct = {
+                    id: products.length + 1,
+                    name: name,
+                    price: price,
+                    stock: stock,
+                    sizes: ["S", "M", "L", "XL"], // Default sizes
+                    image: image || null
+                };
+                products.push(newProduct);
+                alert(`Produk baru "${name}" berhasil ditambahkan!`);
+            }
+
+            // Reset form input
+            document.getElementById('add-product-form').reset();
+            
+            // Render ulang katalog terupdate
+            renderProducts();
+        });
+
+        // Inisialisasi Pertama Kali saat halaman dibuka
+        renderProducts();
+    </script>
+</body>
+</html>
